@@ -53,103 +53,49 @@ return {
   {
     "jake-stewart/multicursor.nvim",
     branch = "1.0",
-    event = "BufReadPost",
-    keys = {
-      {
-        "I",
-        function()
-          require("multicursor-nvim").insertVisual()
-        end,
-        mode = "x",
-        desc = "Insert cursors at visual selection",
-      },
-      {
-        "A",
-        function()
-          require("multicursor-nvim").appendVisual()
-        end,
-        mode = "x",
-        desc = "Append cursors at visual selection",
-      },
-      -- 在主光标 上/下一行 添加/跳过 光标
-      {
-        "<C-up>",
-        function()
-          require("multicursor-nvim").lineAddCursor(-1)
-        end,
-        mode = { "n", "x" },
-        desc = "Add cursor above the main cursor",
-      },
-      {
-        "<C-down>",
-        function()
-          require("multicursor-nvim").lineAddCursor(1)
-        end,
-        mode = { "n", "x" },
-        desc = "Add cursor below the main cursor",
-      },
-      {
-        "<C-S-up>",
-        function()
-          require("multicursor-nvim").lineSkipCursor(-1)
-        end,
-        mode = { "n", "x" },
-        desc = "Skip cursor above the main cursor",
-      },
-      {
-        "<C-S-down>",
-        function()
-          require("multicursor-nvim").lineSkipCursor(1)
-        end,
-        mode = { "n", "x" },
-        desc = "Skip cursor below the main cursor",
-      },
-      -- 在匹配项目 添加/跳过 光标
-      {
-        "<A-k>",
-        function()
-          require("multicursor-nvim").matchAddCursor(-1)
-        end,
-        mode = { "n", "x" },
-        desc = "Add cursor by match word/selection",
-      },
-      {
-        "<A-j>",
-        function()
-          require("multicursor-nvim").matchAddCursor(1)
-        end,
-        mode = { "n", "x" },
-        desc = "Add cursor by match word/selection",
-      },
-      {
-        "<A-S-k>",
-        function()
-          require("multicursor-nvim").matchSkipCursor(-1)
-        end,
-        mode = { "n", "x" },
-        desc = "Skip cursor by match word/selection",
-      },
-      {
-        "<A-S-j>",
-        function()
-          require("multicursor-nvim").matchSkipCursor(1)
-        end,
-        mode = { "n", "x" },
-        desc = "Skip cursor by match word/selection",
-      },
-      -- 支持通过鼠标添加光标
-      {
-        "<C-leftmouse>",
-        function()
-          require("multicursor-nvim").handleMouse()
-        end,
-        mode = { "n", "x" },
-        desc = "Skip cursor below the main cursor",
-      },
-    },
     config = function()
       local mc = require("multicursor-nvim")
       mc.setup()
+
+      local set = vim.keymap.set
+      set("x", "I", function()
+        require("multicursor-nvim").insertVisual()
+      end, { desc = "Insert cursors at visual selection" })
+      set("x", "A", function()
+        require("multicursor-nvim").appendVisual()
+      end, { desc = "Append cursors at visual selection" })
+      -- 在主光标 上/下一行 添加 光标
+      set({ "n", "x" }, "<A-k>", function()
+        mc.lineAddCursor(-1)
+      end, { desc = "Add cursor above the main cursor" })
+      set({ "n", "x" }, "<A-j>", function()
+        mc.lineAddCursor(1)
+      end, { desc = "Add cursor below the main cursor" })
+      -- 在主光标 上/下一行 跳过 光标
+      set({ "n", "x" }, "<A-S-k>", function()
+        mc.lineSkipCursor(-1)
+      end, { desc = "Skip cursor above the main cursor" })
+      set({ "n", "x" }, "<A-S-j>", function()
+        mc.lineSkipCursor(1)
+      end, { desc = "Skip cursor below the main cursor" })
+      -- 在匹配项目 添加 光标
+      set({ "n", "x" }, "<A-p>", function()
+        mc.matchAddCursor(-1)
+      end, { desc = "Add cursor above the main cursor" })
+      set({ "n", "x" }, "<A-n>", function()
+        mc.matchAddCursor(1)
+      end, { desc = "Add cursor below the main cursor" })
+      -- 在匹配项目 跳过 光标
+      set({ "n", "x" }, "<A-S-p>", function()
+        mc.matchSkipCursor(-1)
+      end, { desc = "Skip cursor above the main cursor" })
+      set({ "n", "x" }, "<A-S-n>", function()
+        mc.matchSkipCursor(1)
+      end, { desc = "Skip cursor below the main cursor" })
+      -- 支持通过鼠标添加光标
+      set("n", "A-leftmouse", mc.handleMouse, { desc = "And or remove cursors with ALT + left click" })
+      set("n", "<c-leftdrag>", mc.handleMouseDrag, { desc = "And or remove cursors with ALT + left click" })
+      set("n", "<c-leftrelease>", mc.handleMouseRelease, { desc = "And or remove cursors with ALT + left click" })
 
       -- Mappings defined in a keymap layer only apply when there are multiple cursors. This lets you have overlapping mappings.
       mc.addKeymapLayer(function(layerSet)
@@ -160,7 +106,11 @@ return {
         layerSet({ "n", "x" }, "<leader>x", mc.deleteCursor)
         -- Enable and clear cursors using escape.
         layerSet("n", "<esc>", function()
-          mc.clearCursors()
+          if not mc.cursorsEnabled() then
+            mc.enableCursors()
+          else
+            mc.clearCursors()
+          end
         end)
       end)
     end,
