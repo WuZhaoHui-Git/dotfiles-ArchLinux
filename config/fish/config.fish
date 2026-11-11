@@ -27,4 +27,8 @@ if status is-interactive # Commands to run in interactive sessions can go here
     if command -v starship &>/dev/null
         starship init fish | source
     end
+
+    if command -v fnm &>/dev/null
+        fnm env --use-on-cd | source
+    end
 end
