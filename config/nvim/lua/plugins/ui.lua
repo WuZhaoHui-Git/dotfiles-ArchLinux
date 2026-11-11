@@ -38,14 +38,15 @@ return {
   -- 滚动条
   {
     "petertriho/nvim-scrollbar",
+    branch = "refactor/v2",
     opts = {
-      handelers = {
+      providers = {
         gitsigns = true, -- Requires gitsigns
         search = true, -- Requires hlslens
       },
       marks = {
         Search = {
-          color = "#CBA6F7",
+          highlight = { fg = "#CBA6F7" },
         },
         GitAdd = { text = "┃" },
         GitChange = { text = "┃" },
