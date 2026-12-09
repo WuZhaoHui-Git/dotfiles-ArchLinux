@@ -115,15 +115,6 @@ return {
       end)
     end,
   },
-  -- 系统剪贴板监控
-  {
-    "gbprod/yanky.nvim",
-    opts = {
-      system_clipboard = {
-        clipboard_register = "0",
-      },
-    },
-  },
   {
     "diegodox/fcitx5.nvim",
   },

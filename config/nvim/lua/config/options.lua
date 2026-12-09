@@ -61,4 +61,4 @@ vim.opt.cursorline = true -- 启用光标所在行高亮
 vim.opt.cursorcolumn = true -- 启用光标所在列高亮
 vim.opt.termguicolors = true --启用真彩色
 
--- vim.opt.clipboard = unnamedplus -- 使用系统剪贴板
+vim.opt.clipboard = "" -- 不使用系统剪贴板
