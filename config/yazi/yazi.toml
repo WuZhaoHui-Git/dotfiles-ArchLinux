@@ -53,6 +53,7 @@ rules = [
   { url = "*/", use = [ "folder", "edit", "open", "reveal", ] },
   # Text
   { mime = "text/*", use = "edit" },
+  { mime = "application/{json}", use = "edit" },
   # office
   { mime = "application/{msword,ms-excel,ms-powerpoint,*document,*sheet,*presentation}", use = [ "open", "office", ] },
   # PDF
