@@ -67,8 +67,11 @@ vim.keymap.set({ "x" }, "<C-s>", "<Esc><CMD>w<CR>", { desc = "Save file" })
 vim.keymap.set({ "x" }, "<C-A-s>", "<Esc><CMD>wa<CR>", { desc = "Save all file" })
 -- 复制、剪切、粘贴
 vim.keymap.set({ "n", "x" }, "<leader>p", '"+p', { desc = "Paste from clipboard" })
+vim.keymap.set({ "n", "x" }, "<leader>P", '"+P', { desc = "Paste from clipboard" })
 vim.keymap.set({ "n", "x" }, "<leader>d", '"+d', { desc = "Cut to clipboard" })
+vim.keymap.set({ "n", "x" }, "<leader>D", '"+D', { desc = "Cut to clipboard" })
 vim.keymap.set({ "n", "x" }, "<leader>y", '"+y', { desc = "Copy to clipboard" })
+vim.keymap.set({ "n", "x" }, "<leader>Y", '"+Y', { desc = "Copy to clipboard" })
 -- 修改内容不污染寄存器
 vim.keymap.set({ "n", "x" }, "c", '"_c', { desc = "Change word and not copy to registry" })
 vim.keymap.set({ "n", "x" }, "C", '"_C', { desc = "Change word and not copy to registry" })
