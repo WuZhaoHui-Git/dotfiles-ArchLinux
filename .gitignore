@@ -13,6 +13,9 @@
 # hyprland ignore files
 **/hypr/**/theme.lua
 
+# umbriel ignore files
+**/umbriel/optional
+
 # nvim ignore files
 **/nvim/lua/plugins/theme.lua
 **/nvim/lazy-lock.json
