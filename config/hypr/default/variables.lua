@@ -7,20 +7,25 @@ M.terminal = "kitty"
 -- 浏览器
 M.browser = "microsoft-edge-stable"
 -- 图形文件管理器
-M.guiFileManager = "dolphin"
+M.guiFileManager = "luciole"
 -- 命令行文件管理器
 M.tuiFileManager = M.terminal .. " -T yazi yazi "
 -- 应用程序运行菜单
--- M.applicationLaucher = "pkill rofi || rofi -show durn"
-M.applicationLaucher = "pkill fuzzel || fuzzel"
+M.applicationLaucher = "noctalia msg panel-toggle launcher"
 -- 剪贴板选择菜单
--- M.clipboard = 'pkill rofi || cliphist list | rofi -dmenu -p "剪贴板" | cliphist decode | wl-copy'
-M.clipboard = "pkill fuzzel || cliphist list | fuzzel --dmenu | cliphist decode | wl-copy"
+M.clipboard = "noctalia msg panel-toggle clipboard"
 -- emoji 选择菜单
--- M.emojiPicker = "rofi -modi emoji -show emoji"
-M.emojiPicker = "fuzzel-emoji copy"
+M.emojiPicker = "noctalia msg panel-toggle launcher /emo "
 -- 屏幕显示系统状态
-M.osdClient = "swayosd-client --monitor $(hyprctl monitors -j | jq -r '.[] | select(.focused == true).name')"
+M.osdVolumeDown = "noctalia msg volume-down 5"
+M.osdVolumeUp = "noctalia msg volume-up 5"
+M.osdVolumeMute = "noctalia msg volume-mute"
+M.osdMicVolumeDown = "noctalia msg mic-volume-down 5"
+M.osdMicVolumeUp = "noctalia msg mic-volume-up 5"
+M.osdMicMute = "noctalia msg mic-mute"
+M.osdMediaPrevious = "noctalia msg media previous"
+M.osdMediaNext = "noctalia msg media next"
+M.osdMediaToggle = "noctalia msg media toggle"
 
 -- 修改光标处缩放比例
 M.zoom = function(value)
@@ -41,6 +46,7 @@ M.workspaceGroup = function(value)
 	return math.floor((currentWorkspace - 1) / groupSize) * groupSize + value
 end
 
+-- 关闭所有工作区窗口(不包括任务栏应用)
 M.clossAllWindows = function()
 	local allWindows = hl.get_windows()
 	for _, win in ipairs(allWindows) do

@@ -155,7 +155,8 @@ hl.window_rule({
 	center = true,
 	size = { "monitor_w*0.65", "monitor_h*0.65" },
 })
-hl.window_rule({ match = { tag = "jetbrains", xwayland = true }, no_initial_focus = true })
+-- hl.window_rule({ match = { tag = "jetbrains", xwayland = true }, no_initial_focus = true })
+hl.window_rule({ match = { xwayland = true }, no_initial_focus = true })
 
 -- --------- Workspace rules ------------------
 hl.workspace_rule({ workspace = "special:special", gaps_out = 30 })
@@ -165,6 +166,15 @@ hl.layer_rule({ match = { namespace = ".*" }, xray = true })
 hl.layer_rule({
 	match = { namespace = "(walker|rofi|selection|overview|anyrun|indicator|osk|hyprpicker|noanim)" },
 	no_anim = true,
+})
+hl.layer_rule({
+	match = {
+		namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
+	},
+	no_anim = true,
+	ignore_alpha = 0.5,
+	blur = true,
+	blur_popups = true,
 })
 hl.layer_rule({ match = { namespace = "(gtk-layer-shell|launcher|notifications)" }, blur = true })
 hl.layer_rule({ match = { namespace = "logout_dialog" }, blur = true })

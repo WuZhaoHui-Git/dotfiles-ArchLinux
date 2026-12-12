@@ -155,47 +155,47 @@ hl.bind("SUPER + CTRL + L", hl.dsp.exec_cmd("power suspend"), { description = "�
 -- Fn 功能区按键
 hl.bind(
 	"XF86AudioRaiseVolume",
-	hl.dsp.exec_cmd(variables.osdClient .. " --output-volume raise --max-volume 150"),
+	hl.dsp.exec_cmd(variables.osdVolumeUp),
 	{ locked = true, repeating = true, description = "提高音频输出音量" }
 )
 hl.bind(
 	"XF86AudioLowerVolume",
-	hl.dsp.exec_cmd(variables.osdClient .. " --output-volume lower --max-volume 150"),
+	hl.dsp.exec_cmd(variables.osdVolumeDown),
 	{ locked = true, repeating = true, description = "降低音频输出音量" }
 )
 hl.bind(
 	"XF86AudioMute",
-	hl.dsp.exec_cmd(variables.osdClient .. " --output-volume mute-toggle"),
+	hl.dsp.exec_cmd(variables.osdVolumeMute),
 	{ locked = true, description = "（禁/启）用音频输出" }
 )
 hl.bind(
-	"XF86AudioMicMute",
-	hl.dsp.exec_cmd(variables.osdClient .. " --output-volume mute-toggle"),
-	{ locked = true, description = "（禁/启）音频输入" }
-)
-hl.bind(
 	"SHIFT + XF86AudioRaiseVolume",
-	hl.dsp.exec_cmd(variables.osdClient .. " --playerctl next"),
-	{ locked = true, description = "播放下一个媒体" }
+	hl.dsp.exec_cmd(variables.osdMicVolumeUp),
+	{ locked = true, repeating = true, description = "提高音频输出音量" }
 )
 hl.bind(
 	"SHIFT + XF86AudioLowerVolume",
-	hl.dsp.exec_cmd(variables.osdClient .. " --playerctl previous"),
-	{ locked = true, description = "播放上一个媒体" }
+	hl.dsp.exec_cmd(variables.osdMicVolumeDown),
+	{ locked = true, repeating = true, description = "降低音频输出音量" }
 )
 hl.bind(
 	"SHIFT + XF86AudioMute",
-	hl.dsp.exec_cmd(variables.osdClient .. " --playerctl play-pause"),
-	{ locked = true, description = "播放/暂停媒体" }
+	hl.dsp.exec_cmd(variables.osdMicMute),
+	{ locked = true, description = "（禁/启）音频输入" }
+)
+hl.bind(
+	"XF86AudioMicMute",
+	hl.dsp.exec_cmd(variables.osdMicMute),
+	{ locked = true, description = "（禁/启）音频输入" }
 )
 hl.bind(
 	"XF86MonBrightnessUp",
-	hl.dsp.exec_cmd(variables.osdClient .. " --brightness +5"),
+	hl.dsp.exec_cmd("brightnessctl set 5%+"),
 	{ locked = true, repeating = true, description = "提高屏幕亮度" }
 )
 hl.bind(
 	"XF86MonBrightnessDown",
-	hl.dsp.exec_cmd(variables.osdClient .. " --brightness -5"),
+	hl.dsp.exec_cmd("brightnessctl set 5%-"),
 	{ locked = true, repeating = true, description = "降低屏幕亮度" }
 )
 hl.bind(
@@ -210,45 +210,22 @@ hl.bind(
 )
 hl.bind(
 	"XF86AudioNext",
-	hl.dsp.exec_cmd(variables.osdClient .. " --playerctl next"),
+	hl.dsp.exec_cmd(variables.osdMediaNext),
 	{ locked = true, description = "播放下一个媒体" }
 )
 hl.bind(
 	"XF86AudioPause",
-	hl.dsp.exec_cmd(variables.osdClient .. " --playerctl play-pause"),
+	hl.dsp.exec_cmd(variables.osdMediaToggle),
 	{ locked = true, description = "播放/暂停媒体" }
 )
 hl.bind(
 	"XF86AudioPlay",
-	hl.dsp.exec_cmd(variables.osdClient .. " --playerctl play-pause"),
+	hl.dsp.exec_cmd(variables.osdMediaToggle),
 	{ locked = true, description = "播放/暂停媒体" }
 )
 hl.bind(
 	"XF86AudioPrev",
-	hl.dsp.exec_cmd(variables.osdClient .. " --playerctl previous"),
+	hl.dsp.exec_cmd(variables.osdMediaPrevious),
 	{ locked = true, description = "播放上一个媒体" }
 )
 hl.bind("XF86Calculator", hl.dsp.exec_cmd("qalculate-qt"), { description = "打开计算器" })
-hl.bind("SHIFT + XF86AudioNext", hl.dsp.exec_cmd("mpc next"), { locked = true, description = "播放下一首音乐" })
-hl.bind("SHIFT + XF86AudioPrev", hl.dsp.exec_cmd("mpc pre"), { locked = true, description = "播放上一首音乐" })
-hl.bind("SHIFT + XF86AudioPause", hl.dsp.exec_cmd("mpc pause"), { locked = true, description = "暂停播放音乐" })
-hl.bind(
-	"SHIFT + XF86AudioPlay",
-	hl.dsp.exec_cmd("mpc toggle"),
-	{ locked = true, description = "开始/暂停播放音乐" }
-)
-hl.bind(
-	"SHIFT + XF86AudioRaiseVolume",
-	hl.dsp.exec_cmd(variables.osdClient .. " --playerctl next"),
-	{ locked = true, description = "播放下一个媒体" }
-)
-hl.bind(
-	"SHIFT + XF86AudioLowerVolume",
-	hl.dsp.exec_cmd(variables.osdClient .. " --playerctl prev"),
-	{ locked = true, description = "播放上一个媒体" }
-)
-hl.bind(
-	"SHIFT + XF86AudioMute",
-	hl.dsp.exec_cmd(variables.osdClient .. " --playerctl play-pause"),
-	{ locked = true, description = "播放/暂停媒体" }
-)
