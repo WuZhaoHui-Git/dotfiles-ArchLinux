@@ -8,11 +8,11 @@
 -- banner generate by http://www.network-science.de/ascii/
 -- use font style standard
 
-require("hyprland.envs")
-require("hyprland.autostart")
-require("hyprland.general")
-require("hyprland.rules")
-require("hyprland.keybinds")
+require("default.envs")
+require("default.autostart")
+require("default.general")
+require("default.rules")
+require("default.keybinds")
 
-require("custom.monitors")
-require("custom.workspaces")
+require("optional.monitors")
+require("optional.workspaces")
