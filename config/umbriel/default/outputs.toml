@@ -1,0 +1,4 @@
+[output.eDP-1]
+mode = "highest_resolution"
+position = [0, 0]
+scale = 1.25

@@ -1,0 +1,78 @@
+[[window_rule]]
+blur = true
+blur_optimized = true
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 900 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielShortcuts$"
+default_floating = true
+default_floating_size_px = { width = 940, height = 640 }
+
+[[window_rule]]
+match.title = ["^(Picture-in-Picture|Picture in picture)$"]
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+[[window_rule]]
+match.title = [
+  "^(Open File|Select a File|Choose o wallpaper|Open Folder|Save As|Library|File Upload)(.*)$",
+  "^(打开文件|选择文件|选择壁纸|打开文件夹|保存至|保存到|文件上传)$",
+]
+default_floating = true
+default_maximize = false
+
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+
+[[window_rule]]
+match.app_id = [
+  "^(wechat|Wechat)$",
+  "^(QQ|qq)$",
+  "^(Discord|discord)$",
+  "^(org.telegram.desktop)$",
+]
+default_scratchpad = "chat"
+default_focused = true
+attach_to_parent = false
+
+[[window_rule]]
+match.app_id = "^(QQ|qq)$"
+match.title = ["文件中心", "设置", "媒体查看器"]
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^(org.telegram.desktop)$"
+match.title = ["媒体查看器"]
+default_floating = true
+
+[[window_rule]]
+match.app_id = ["^(wechat|Wechat)$"]
+match.title = ["图片和视频", "聊天文件", "消息阅读", "设置"]
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^(jetbrains)[\\W\\w]*"
+default_maximize = true
+
+[[window_rule]]
+match.app_id = ["microsoft-edge", "google-chrome"]
+default_maximize = true
+
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
+blur = true
+blur_ignore_alpha = 0.6
+blur_optimized = false

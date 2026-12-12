@@ -1,0 +1,33 @@
+# https://docs.noctalia.dev/umbriel/input/
+
+[input]
+middle_click_paste = false
+client_window_drag = false
+
+[input.focus]
+follows_mouse = "sloppy"
+hover_raises = true
+
+[input.touchpad]
+natural_scroll = false
+
+[input.touchpad.gestures.three_finger]
+up = "workspaces"
+down = "workspaces"
+left = "workspaces"
+right = "workspaces"
+
+[input.touchpad.gestures.four_finger]
+up = "overview"
+down = "overview_spread"
+left = "none"
+right = "none"
+
+[input.mouse]
+natural_scroll = false
+left_handed = false
+scroll_factor = { horizontal = 1.5, vertical = 1.5 }
+
+[input.cursor]
+theme = "Bibata-Modern-Ice"
+size = 40

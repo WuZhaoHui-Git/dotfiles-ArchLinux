@@ -1,0 +1,132 @@
+# https://docs.noctalia.dev/umbriel/keybinds/
+# https://docs.noctalia.dev/umbriel/actions/
+
+[keybinds]
+# Noctalia
+"Mod" = { action = "spawn noctalia msg panel-toggle launcher" }
+"Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard" }
+"Mod+W" = { action = "spawn noctalia msg panel-toggle wallpaper" }
+"Mod+Escape" = { action = "spawn noctalia msg panel-toggle session" }
+"Mod+Ctrl+E" = { action = "spawn noctalia msg panel-toggle launcher /emo" }
+"Mod+Ctrl+V" = { action = "spawn noctalia msg panel-toggle control-center audio" }
+# Screenshot
+"Print" = { action = "spawn noctalia msg screenshot-region" }
+"Shift+Print" = { action = "spawn noctalia msg screenshot-fullscreen" }
+# Screen record
+"Alt+Print" = { action = "spawn noctalia msg plugin noctalia/screen_recorder:service all toggle" }
+# Wallpaper
+"Mod+Ctrl+W" = { action = "spawn noctalia msg wallpaper-random $(umbriel outputs --json |jq -r '.[] | select(.focused) | .name')" }
+
+# Applications
+# "Mod+B" = { action = "spawn microsoft-edge-stable" }
+"Mod+Return" = { action = "spawn kitty" }
+"Mod+E" = { action = "spawn luciole" }
+"Mod+Shift+E" = { action = "spawn kitty yazi" }
+"Mod+I" = { action = "spawn noctalia msg settings-toggle" }
+
+# Media
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"Shift+XF86AudioRaiseVolume" = { action = "spawn noctalia msg mic-volume-up", allow_when_locked = true }
+"Shift+XF86AudioLowerVolume" = { action = "spawn noctalia msg mic-volume-down", allow_when_locked = true }
+"Shift+XF86AudioMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioPause" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+"Shift+XF86MonBrightnessUp" = { action = "spawn brightnessctl -d platform::kbd_backlight s 50%+", allow_when_locked = true }
+"Shift+XF86MonBrightnessDown" = { action = "spawn brightnessctl -d platform::kbd_backlight s 50%-", allow_when_locked = true }
+
+# Focus
+"Mod+H" = { action = "window-focus-left" }
+"Mod+L" = { action = "window-focus-right" }
+"Mod+J" = { action = "window-focus-down" }
+"Mod+K" = { action = "window-focus-up" }
+"Mod+Left" = { action = "window-focus-left" }
+"Mod+Right" = { action = "window-focus-right" }
+"Mod+Down" = { action = "window-focus-down" }
+"Mod+Up" = { action = "window-focus-up" }
+"Mod+Shift+D" = { action = "window-focus-switch-floating", repeat = false }
+"Mod+Page_Down" = { action = "output-focus-next" }
+"Mod+Page_Up" = { action = "output-focus-previous" }
+
+# Move
+"Mod+Alt+H" = { action = "column-move-left" }
+"Mod+Alt+L" = { action = "column-move-right" }
+"Mod+Alt+J" = { action = "window-move-down" }
+"Mod+Alt+K" = { action = "window-move-up" }
+"Mod+Alt+Left" = { action = "column-move-left" }
+"Mod+Alt+Right" = { action = "column-move-right" }
+"Mod+Alt+Down" = { action = "window-move-down" }
+"Mod+Alt+Up" = { action = "window-move-up" }
+
+"Mod+Ctrl+1" = { action = "window-move-to-workspace --index 1" }
+"Mod+Ctrl+2" = { action = "window-move-to-workspace --index 2" }
+"Mod+Ctrl+3" = { action = "window-move-to-workspace --index 3" }
+"Mod+Ctrl+4" = { action = "window-move-to-workspace --index 4" }
+"Mod+Ctrl+5" = { action = "window-move-to-workspace --index 5" }
+"Mod+Ctrl+6" = { action = "window-move-to-workspace --index 6" }
+"Mod+Ctrl+7" = { action = "window-move-to-workspace --index 7" }
+"Mod+Ctrl+8" = { action = "window-move-to-workspace --index 8" }
+"Mod+Ctrl+9" = { action = "window-move-to-workspace --index 9" }
+"Mod+Ctrl+0" = { action = "window-move-to-workspace --index 10" }
+"Mod+Ctrl+WheelDown" = { action = "window-move-to-workspace-next" }
+"Mod+Ctrl+WheelUp" = { action = "window-move-to-workspace-previous" }
+"Mod+Ctrl+Tab" = { action = "window-move-to-workspace-next" }
+"Mod+Ctrl+Shift+Tab" = { action = "window-move-to-workspace-previous" }
+
+"Mod+Ctrl+Page_Down" = { action = "window-move-to-output-next" }
+"Mod+Ctrl+Page_Up" = { action = "window-move-to-output-previous" }
+
+# Windows
+"Mod+Q" = { action = "window-close" }
+"Mod+Ctrl+Q" = { action = "window-kill" }
+"Mod+D" = { action = "window-toggle-floating", repeat = false }
+"Mod+M" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Shift+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Shift+F" = { action = "window-toggle-windowed-fullscreen", repeat = false }
+"Mod+R" = { action = "window-cycle-primary-extent" }
+"Mod+Shift+R" = { action = "window-cycle-primary-extent-back" }
+"Mod+Minus" = { action = "window-modify-primary-extent -0.02" }
+"Mod+Equal" = { action = "window-modify-primary-extent +0.02" }
+"Mod+Alt+Minus" = { action = "window-modify-secondary-extent -0.02" }
+"Mod+Alt+Equal" = { action = "window-modify-secondary-extent +0.02" }
+"Mod+Comma" = { action = "window-consume-left" }
+"Mod+Period" = { action = "window-consume-right" }
+"Mod+Alt+Comma" = { action = "window-consume-from-left" }
+"Mod+Alt+Period" = { action = "window-consume-from-right" }
+"Mod+Alt+WheelUp" = { action = "zoom-in" }
+"Mod+Alt+WheelDown" = { action = "zoom-out" }
+
+# Workspaces
+"Mod+1" = { action = "workspace-switch --index 1" }
+"Mod+2" = { action = "workspace-switch --index 2" }
+"Mod+3" = { action = "workspace-switch --index 3" }
+"Mod+4" = { action = "workspace-switch --index 4" }
+"Mod+5" = { action = "workspace-switch --index 5" }
+"Mod+6" = { action = "workspace-switch --index 6" }
+"Mod+7" = { action = "workspace-switch --index 7" }
+"Mod+8" = { action = "workspace-switch --index 8" }
+"Mod+9" = { action = "workspace-switch --index 9" }
+"Mod+0" = { action = "workspace-switch --index 10" }
+"Mod+Tab" = { action = "workspace-next" }
+"Mod+Shift+Tab" = { action = "workspace-previous" }
+"Mod+WheelDown" = { action = "workspace-next" }
+"Mod+WheelUp" = { action = "workspace-previous" }
+
+# Scratchpad
+# "Mod+Space" = { action = "scratchpad-toggle", repeat = false }
+# "Mod+Ctrl+Space" = { action = "window-move-to-scratchpad", repeat = false }
+# "Mod+Ctrl+Shift+Space" = { action = "window-restore-from-scratchpad", repeat = false }
+"Mod+Space" = { action = "scratchpad-toggle chat", repeat = false }
+"Mod+Ctrl+Space" = { action = "window-move-to-scratchpad chat", repeat = false }
+"Mod+Ctrl+Shift+Space" = { action = "window-restore-from-scratchpad chat", repeat = false }
+# "Alt+Tab" = { action = "scratchpad-focus-next" }
+
+# Overview
+"Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }

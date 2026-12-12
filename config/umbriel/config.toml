@@ -1,0 +1,30 @@
+[include]
+files = [
+  "default/animation.toml",
+  "default/appearance.toml",
+  "default/basics.toml",
+  "default/inputs.toml",
+  "default/keybinds.toml",
+  "default/layouts.toml",
+  "default/outputs.toml",
+  "default/overviews.toml",
+  "default/rules.toml",
+  "default/scratchpad.toml",
+  "default/workspaces.toml",
+]
+
+[include.optional]
+files = [
+  "optional/animation.toml",
+  "optional/appearance.toml",
+  "optional/basics.toml",
+  "optional/inputs.toml",
+  "optional/keybinds.toml",
+  "optional/layouts.toml",
+  "optional/outputs.toml",
+  "optional/overviews.toml",
+  "optional/rules.toml",
+  "optional/scratchpad.toml",
+  "optional/workspaces.toml",
+  "noctalia.toml",
+]

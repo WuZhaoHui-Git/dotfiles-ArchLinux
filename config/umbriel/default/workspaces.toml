@@ -1,0 +1,6 @@
+# https://docs.noctalia.dev/umbriel/workspaces/
+
+[workspaces]
+back_and_forth = true
+empty_above = false
+cross_output_switch = "focus"

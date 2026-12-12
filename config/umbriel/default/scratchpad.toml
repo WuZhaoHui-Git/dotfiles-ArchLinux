@@ -1,0 +1,5 @@
+[[scratchpad]]
+name = "chat"
+hide_when_empty = true
+proportional_size = true
+layout.mode = "dwindle"
