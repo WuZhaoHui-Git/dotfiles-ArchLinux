@@ -5,20 +5,16 @@
 
 .warning {
   color: @warning;
-  background-color: @main-bg;
 }
 
 .critical {
   color: @critical;
-  background-color: @main-bg;
 }
 
 .charging {
   color: @charging;
-  background-color: @main-bg;
 }
 
 .muted {
   color: @hover-fg;
-  background-color: @main-bg;
 }

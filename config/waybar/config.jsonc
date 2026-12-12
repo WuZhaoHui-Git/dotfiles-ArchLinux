@@ -74,10 +74,10 @@
       "~/.config/waybar/modules/group/tray-expander.jsonc",
       "~/.config/waybar/modules/group/wireplumber.jsonc",
     ],
-    "modules-left": ["cpu", "temperature", "network#state"],
-    "modules-center": ["hyprland/workspaces"],
+    "modules-left": ["cpu", "memory", "temperature", "network#state"],
+    "modules-center": ["ext/workspaces"],
     "modules-right": [
-      "group/tray-expander",
+      "tray",
       "clock",
       "group/wireplumber#group",
       "group/power-plan",

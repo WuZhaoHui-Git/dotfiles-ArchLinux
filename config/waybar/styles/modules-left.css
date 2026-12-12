@@ -4,6 +4,7 @@
 @define-color left2 @surface0;
 
 #cpu,
+#memory,
 #temperature,
 #network {
   border-radius: 4px;
@@ -12,6 +13,10 @@
 }
 
 #cpu {
+  background-color: @left2;
+}
+
+#memory {
   background-color: @left2;
 }
 

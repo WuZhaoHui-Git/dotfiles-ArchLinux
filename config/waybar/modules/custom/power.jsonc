@@ -3,32 +3,32 @@
 {
   "custom/shutdown": {
     "format": "",
-    "on-click": "power shutdown",
-    "tooltip-format": " 关机",
+    "on-click": "hyprland-power shutdown",
+    "tooltip-format": "关机",
   },
   "custom/reboot": {
     "format": "",
-    "on-click": "power reboot",
-    "tooltip-format": " 重启",
+    "on-click": "hyprland-power reboot",
+    "tooltip-format": "重启",
   },
   "custom/lock": {
     "format": "",
-    "on-click": "power lock",
-    "tooltip-format": " 锁屏",
+    "on-click": "hyprland-power lock",
+    "tooltip-format": "锁屏",
   },
   "custom/logout": {
     "format": "󰿅",
-    "on-click": "power logout",
-    "tooltip-format": "󰿅 注销",
+    "on-click": "hyprland-power logout",
+    "tooltip-format": "󰿅注销",
   },
   "custom/hibernate": {
     "format": "",
-    "on-click": "power hibernate",
-    "tooltip-format": " 休眠",
+    "on-click": "hyprland-power hibernate",
+    "tooltip-format": "休眠",
   },
   "custom/suspend": {
     "format": "",
-    "on-click": "power suspend",
-    "tooltip-format": " 挂起",
+    "on-click": "hyprland-power suspend",
+    "tooltip-format": "挂起",
   },
 }

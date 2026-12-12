@@ -192,8 +192,6 @@
     // 悬停时显示提示的文本
     "tooltip-format": "平均睿频：{avg_frequency}GHz\n最小睿频：{min_frequency}\n最大睿频{max_frequency}",
   },
-  // cava（跨平台条形音乐音谱条可视化工具）
-  // "cava": {},
   // 时间状态
   "clock": {
     // 轮询信息的时间间隔
@@ -246,46 +244,9 @@
       "on-scroll-down": "shift_down",
     },
   },
-  // hyprland聚焦窗口状态
-  "hyprland/windows": {
-    // 格式化，聚焦窗口状态信息
-    "format": "{}",
-    "rewrite": {
-      "^$": "Desktop",
-      "^$TERMINAL$": "Terminal",
-      "^zsh$": "Terminal",
-      "^~$": "Terminal",
-    },
-    // 显示waybar所属显示器的活动窗口信息，而不是聚焦窗口信息。
-    "separate-outputs": true,
-    // 是否隐藏窗口图标
-    // "icon": false,
-    // 窗口图标大小
-    "icon-size": 24,
-  },
-  // hypland当前工作区窗口数量状态
-  "hyprland/windowcount": {
-    // 格式化。当前工作区窗口数量状态信息
-    "format": "[{}]",
-    // 格式化。当前工作区无窗口状态信息
-    "format-empty": "[X]",
-    // 格式化。当前工作区窗口无全屏窗口状态信息
-    "format-windowed": "[T]",
-    // 格式化。当前工作区窗口全屏窗口状态信息
-    // "format-fullscreen": "[{}]",
-    // 显示waybar所属显示器的活动窗口信息，而不是聚焦工作区信息。
-    "separate-outputs": true,
-  },
-  // hypland工作区状态
-  "hyprland/workspaces": {
-    // 只显示活动工作区，除非是可见的、持久化的、特殊的活动区，否则显示所有工作区
-    // "active-only": false,
-    // 隐藏活动工作区，除非是持久化的、特殊的活动区
-    // "hide-active": false,
-    // 显示所有工作区，否则只显示有分配的活动区
-    // "all-outputs": false,
-    // 格式化，工作区状态信息
+  "ext/workspaces": {
     "format": "{icon}",
+    "on-click": "activate",
     "format-icons": {
       // 活动工作区状态图标
       "active": "",
@@ -301,80 +262,12 @@
       "8": "8",
       "9": "9",
       "10": "10",
-      // 活动空工作区状态图标
-      // "empty": "",
-      // 未活动持久工作区状态图标
-      // "persistent": "",
-      // 未活动特殊工作区状态图标
-      // "special": "",
-      // 未活动紧急工作区状态同步
-      // "urgent": ""
     },
-    // 始终显示的工作区（即使工作区不存在）
-    "persistent-workspaces": {
-      // 每个显示器始终显示工作区数量
-      // "*": 5
-      // 指定显示器显示数量
-      // "HDMI-A-1": 3
-      // 指定工作区显示在指定工作区显示
-      // "1": ["HDMI-A-1"],
-      // "2": ["eDP-1"]
-      // 指定显示器显示指定工作区
-      // "HDMI-A-1": [1, 2, 3, 4, 5, 6]
-      // "eDP-1": [7, 8, 9]
-    },
-    // 工作区任务栏（0.14之后支持）
-    // "workspace-taskbar": {
-    // 	// Enable the workspace taskbar. Default: false
-    // 	"enable": true,
-    // 	// If true, the active/focused window will have an 'active' class. Could cause higher CPU usage due to more frequent redraws. Default: false
-    // 	"update-active-window": true,
-    // 	// Format of the windows in the taskbar. Default: "{icon}". Allowed variables: {icon}, {title}
-    // 	"format": "{icon} {title:.20}",
-    // 	// Icon size in pixels. Default: 16
-    // 	"icon-size": 16,
-    // 	// Either the name of an installed icon theme or an array of themes (ordered by priority). If not set, the default icon theme is used.
-    // 	"icon-theme": "some_icon_theme",
-    // 	// Orientation of the taskbar ("horizontal"or "vertical"). Default: "horizontal".
-    // 	"orientation": "horizontal",
-    // 	// List of regexes. A window will NOT be shown if its window class or title match one or more items. Default: []
-    // 	"ignore-list": [ "code", "Firefox - .*"],
-    // 	// Command to run when a window is clicked. Default: ""(switch to the workspace as usual). Allowed variables: {address}, {button}
-    // 	"on-click-window": "/some/arbitrary/script {address} {button}"
-    // }
-    // 只显示持久化工作区
-    // "persistent-only": true,
-    // 显示特殊工作区在普通工作区旁边
-    // "show-special": true,
-    // 显示可见特殊工作区，当show-special为true和当前设置为true
-    // "special-visible-only": true,
-    // 工作区排序，可选"default"（Hyprland排序）,"id","name","number","special-centered"（默认排序，特殊工作区位于中心）
-    // "sort-by": "number",
-    // 工作区任务栏重写图标、标题，正则匹配模式
-    // "window-rewrite": {
-    // // Windows whose titles contain "youtube"
-    // 	"title<.*youtube.*>": "",
-    // // Windows whose classes are "firefox"
-    // 	"class<firefox>": "",
-    // // Windows whose class is "firefox"and title contains "github". Note that "class"always comes first.
-    // 	"class<firefox> title<.*github.*>": "",
-    // // Windows that contain "foot"in either class or title. For optimization reasons, it will only match against a title if at least one other window explicitly matches against a title.
-    // 	"foot": "",
-    // 	"code": "󰨞",
-    // }
-    // 工作区任务栏重写图标、标题，如果在window-rewrite中没有设置或匹配，默认用此
-    // "window-rewrite-default": "",
-    // 工作区任务栏应用图标、标题间隔符号
-    // "format-window-separator": "",
-    // 点击后在当前屏幕打开选择的工作区，否则将在原来显示器上打开工作区
-    // "move-to-monitor": true,
-    // 忽略指定工作区（支持正则表达式），不显示在当前waybar中（多屏可考虑使用）
-    // "ignore-workspaces": [],
     // 鼠标滚轮向上滚动
-    "on-scroll-up": "hyprctl dispatch workspaces m+1",
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({workspace = \"m-1\"})'",
     // 鼠标滚轮向下滚动
-    "on-scroll-down": "hyprctl dispatch workspaces m-1",
-    "cursor": true,
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({workspace = \"m+1\"})'",
+    "sort-by-id": true,
   },
   // 演示模式状态（禁用屏幕低电量变暗，长时间不操作锁屏、休眠）
   "idle_inhibitor": {
@@ -461,7 +354,7 @@
     // 轮询信息的时间间隔
     "interval": 5,
     // 格式化，内存利用率百分比信息
-    "format": " {percentage}%",
+    "format": " {percentage}%",
     // 格式化，内存利用率警告百分比信息
     "format-warning": "󰀧 {percentage}%",
     // 格式化，内存利用率警告百分比信息
