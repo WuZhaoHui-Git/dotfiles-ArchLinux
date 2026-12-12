@@ -30,5 +30,6 @@ themes/*/background
 **/yazi/flavors
 **/yazi/plugins
 
-# kvantum ignore files
-**/Kvantum/*/
+# ignore noctalia theme files
+**/noctalia.toml
+**/noctalia.conf
