@@ -1,0 +1,30 @@
+[shell]
+font_family = "FiraCode Nerd Font Mono"
+polkit_agent = true
+
+clipboard_histroy_max_entries = 200
+clipboard_confirm_clear_history = false
+
+umbriel_overview_close_on_launch_enabled = true
+umbriel_overview_type_to_launch_enabled = true
+
+[shell.screenshot]
+directory = "~/Pictures/Screenshots"
+annotate = true
+
+[shell.greeter_sync]
+auto_sync = true
+privilege_command = "kitty -e sudo pkexec"
+
+[theme]
+mode = "dark"
+source = "community"
+builtin = "Catppuccin"
+community_palette = "Catppuccin Mocha Blue"
+
+[theme.templates]
+builtin_ids = ["btop", "kitty", "luciole", "umbriel"]
+community_ids = ["yazi"]
+
+[wallpaper]
+directory = "~/Pictures/Wallpapers"

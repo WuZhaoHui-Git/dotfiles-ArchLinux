@@ -1,0 +1,39 @@
+[widget.cpu]
+type = "sysmon"
+stat = "cpu_usage"
+
+[widget.ram]
+type = "sysmon"
+stat = "ram_pct"
+
+[widget.swap]
+type = "sysmon"
+stat = "swap_pct"
+
+[widget.network-download]
+type = "sysmon"
+stat = "net_rx"
+[widget.network-download.actions]
+left = "panel-toggle control-center network"
+
+[widget.network-upload]
+type = "sysmon"
+stat = "net_tx"
+[widget.network-upload.actions]
+left = "panel-toggle control-center network"
+
+[widget.clock]
+format = "%H:%M %Y-%m-%d"
+
+[widget.tray]
+drawer = true
+pinned = ["fcitx"]
+
+[widget.volume]
+show_label = false
+
+[widget.brightness]
+show_label = false
+
+[widget.battery]
+show_label = false

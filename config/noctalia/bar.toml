@@ -1,0 +1,20 @@
+[bar]
+order = ["default"]
+
+[bar.default]
+position = "top"
+thickness = 30
+margin_ends = 5
+start = ["control-center", "cpu", "ram", "network-upload", "network-download"]
+center = ["workspaces"]
+end = [
+  "tray",
+  "clock",
+  "clipboard",
+  "bluetooth",
+  "notifications",
+  "volume",
+  "brightness",
+  "battery",
+  "session",
+]

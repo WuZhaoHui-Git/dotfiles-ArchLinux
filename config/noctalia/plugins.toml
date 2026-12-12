@@ -1,0 +1,28 @@
+[plugins]
+auto_update = "all"
+enabled = ["noctalia/screen_recorder"]
+
+[[plugins.source]]
+enabled = false
+kind = "git"
+location = "https://github.com/noctalia-dev/official-plugins"
+name = "official"
+
+[[plugins.source]]
+enabled = false
+kind = "git"
+location = "https://github.com/noctalia-dev/community-plugins"
+name = "community"
+
+[[plugins.source]]
+kind = "git"
+location = "https://gh-proxy.org/https://github.com/noctalia-dev/community-plugins"
+name = "Proxy_Community"
+
+[[plugins.source]]
+kind = "git"
+location = "https://gh-proxy.org/https://github.com/noctalia-dev/official-plugins"
+name = "Proxy_Official"
+
+[[plugins_setting."noctalia/screen_recorder"]]
+frame_rate = 60
