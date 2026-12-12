@@ -52,5 +52,6 @@ ln -snf "$HOME"/.config/themes/current/nvim.lua "$HOME"/.config/nvim/lua/plugins
 mkdir -p "$HOME"/.config/rofi/themes
 ln -snf "$HOME"/.config/themes/current/rofi.rasi "$HOME"/.config/rofi/themes/current.rasi
 
-ln -snf "$HOME"/.config/themes/current/yazi.toml "$HOME"/.config/yazi/theme.toml
-ln -snf "$HOME"/.config/themes/current/yazi.tmTheme "$HOME"/.config/yazi/theme.tmTheme
+mkdir -p "$HOME/.config/yazi/flavors/current.yazi"
+ln -snf "$HOME"/.config/themes/current/yazi.toml "$HOME"/.config/yazi/flavors/current.yazi/flavor.toml
+ln -snf "$HOME"/.config/themes/current/yazi.tmTheme "$HOME"/.config/yazi/flavors/current.yazi/theme.xml

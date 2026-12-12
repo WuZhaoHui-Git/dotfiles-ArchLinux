@@ -24,7 +24,7 @@
 themes/*/background
 
 # yazi ignore files
-**/yazi/theme.*
+**/yazi/flavors
 **/yazi/plugins
 
 # kvantum ignore files
