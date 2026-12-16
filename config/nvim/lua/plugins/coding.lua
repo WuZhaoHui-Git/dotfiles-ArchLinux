@@ -53,49 +53,134 @@ return {
   {
     "jake-stewart/multicursor.nvim",
     branch = "1.0",
+    event = "VeryLazy",
+    keys = {
+      -- Visual 模式下在每一行进行插入
+      {
+        "I",
+        function()
+          require("multicursor-nvim").insertVisual()
+        end,
+        mode = { "x" },
+        { desc = "Insert cursors at visual selection" },
+      },
+      -- Visual 模式下在每一行进行追加
+      {
+        "A",
+        function()
+          require("multicursor-nvim").appendVisual()
+        end,
+        mode = { "x" },
+        { desc = "Append cursors at visual selection" },
+      },
+      -- 在主光标 下一行 添加 光标
+      {
+        "<A-j>",
+        function()
+          require("multicursor-nvim").lineAddCursor(1)
+        end,
+        mode = { "n", "x" },
+        { desc = "Add cursor below the main cursor" },
+      },
+      -- 在主光标 上一行 添加 光标
+      {
+        "<A-k>",
+        function()
+          require("multicursor-nvim").lineAddCursor(-1)
+        end,
+        mode = { "n", "x" },
+        { desc = "Add cursor above the main cursor" },
+      },
+      -- 在主光标 下一行 跳过添加 光标
+      {
+        "<A-S-j>",
+        function()
+          require("multicursor-nvim").lineSkipCursor(1)
+        end,
+        mode = { "n", "x" },
+        { desc = "Skip cursor below the main cursor" },
+      },
+      -- 在主光标 上一行 跳过添加 光标
+      {
+        "<A-S-k>",
+        function()
+          require("multicursor-nvim").lineSkipCursor(-1)
+        end,
+        mode = { "n", "x" },
+        { desc = "Skip cursor above the main cursor" },
+      },
+      -- 在主光标 下一个匹配文本 添加 光标
+      {
+        "<A-n>",
+        function()
+          require("multicursor-nvim").matchAddCursor(1)
+        end,
+        mode = { "n", "x" },
+        { desc = "Add cursor by next matching word/selection" },
+      },
+      -- 在主光标 上一个匹配文本 添加 光标
+      {
+        "<A-p>",
+        function()
+          require("multicursor-nvim").matchAddCursor(-1)
+        end,
+        mode = { "n", "x" },
+        { desc = "Add cursor by previous matching word/selection" },
+      },
+      -- 在主光标 下一个匹配文本 跳过添加 光标
+      {
+        "<A-S-n>",
+        function()
+          require("multicursor-nvim").matchSkipCursor(1)
+        end,
+        mode = { "n", "x" },
+        { desc = "Skip cursor by next matching word/selection" },
+      },
+      -- 在主光标 上一个匹配文本 跳过添加 光标
+      {
+        "<A-S-p>",
+        function()
+          require("multicursor-nvim").matchSkipCursor(-1)
+        end,
+        mode = { "n", "x" },
+        { desc = "Skip cursor by previous matching word/selection" },
+      },
+      -- 支持通过鼠标添加光标
+      {
+        "<A-leftmouse>",
+        function()
+          require("multicursor-nvim").handleMouse()
+        end,
+        mode = { "n" },
+        { desc = "Add or remove cursor with alt + mouse left click" },
+      },
+      {
+        "<A-leftdrag>",
+        function()
+          require("multicursor-nvim").handleMouseDrag()
+        end,
+        mode = { "n" },
+      },
+      {
+        "<A-leftrelease>",
+        function()
+          require("multicursor-nvim").handleMouseRelease()
+        end,
+        mode = { "n" },
+      },
+      -- 在所有匹配文本 添加 光标
+      {
+        "<C-A-n>",
+        function()
+          require("multicursor-nvim").matchAllAddCursors()
+        end,
+        mode = { "n", "x" },
+        { desc = "Add cursor by all matching word/selection" },
+      },
+    },
     config = function()
       local mc = require("multicursor-nvim")
       mc.setup()
-
-      local set = vim.keymap.set
-      set("x", "I", function()
-        require("multicursor-nvim").insertVisual()
-      end, { desc = "Insert cursors at visual selection" })
-      set("x", "A", function()
-        require("multicursor-nvim").appendVisual()
-      end, { desc = "Append cursors at visual selection" })
-      -- 在主光标 上/下一行 添加 光标
-      set({ "n", "x" }, "<A-k>", function()
-        mc.lineAddCursor(-1)
-      end, { desc = "Add cursor above the main cursor" })
-      set({ "n", "x" }, "<A-j>", function()
-        mc.lineAddCursor(1)
-      end, { desc = "Add cursor below the main cursor" })
-      -- 在主光标 上/下一行 跳过 光标
-      set({ "n", "x" }, "<A-S-k>", function()
-        mc.lineSkipCursor(-1)
-      end, { desc = "Skip cursor above the main cursor" })
-      set({ "n", "x" }, "<A-S-j>", function()
-        mc.lineSkipCursor(1)
-      end, { desc = "Skip cursor below the main cursor" })
-      -- 在匹配项目 添加 光标
-      set({ "n", "x" }, "<A-p>", function()
-        mc.matchAddCursor(-1)
-      end, { desc = "Add cursor above the main cursor" })
-      set({ "n", "x" }, "<A-n>", function()
-        mc.matchAddCursor(1)
-      end, { desc = "Add cursor below the main cursor" })
-      -- 在匹配项目 跳过 光标
-      set({ "n", "x" }, "<A-S-p>", function()
-        mc.matchSkipCursor(-1)
-      end, { desc = "Skip cursor above the main cursor" })
-      set({ "n", "x" }, "<A-S-n>", function()
-        mc.matchSkipCursor(1)
-      end, { desc = "Skip cursor below the main cursor" })
-      -- 支持通过鼠标添加光标
-      set("n", "A-leftmouse", mc.handleMouse, { desc = "And or remove cursors with ALT + left click" })
-      set("n", "<c-leftdrag>", mc.handleMouseDrag, { desc = "And or remove cursors with ALT + left click" })
-      set("n", "<c-leftrelease>", mc.handleMouseRelease, { desc = "And or remove cursors with ALT + left click" })
 
       -- Mappings defined in a keymap layer only apply when there are multiple cursors. This lets you have overlapping mappings.
       mc.addKeymapLayer(function(layerSet)
@@ -113,9 +198,14 @@ return {
           end
         end)
       end)
+
+      vim.api.nvim_set_hl(0, "MultiCursorCursor", { reverse = true })
+      vim.api.nvim_set_hl(0, "MultiCursorVisual", { link = "Visual" })
+      vim.api.nvim_set_hl(0, "MultiCursorSign", { link = "SignColumn" })
+      vim.api.nvim_set_hl(0, "MultiCursorMatchPreview", { link = "Search" })
+      vim.api.nvim_set_hl(0, "MultiCursorDisabledCursor", { reverse = true })
+      vim.api.nvim_set_hl(0, "MultiCursorDisabledVisual", { link = "Visual" })
+      vim.api.nvim_set_hl(0, "MultiCursorDisabledSign", { link = "SignColumn" })
     end,
-  },
-  {
-    "diegodox/fcitx5.nvim",
   },
 }

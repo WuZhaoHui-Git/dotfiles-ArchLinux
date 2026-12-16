@@ -39,7 +39,7 @@ vim.opt.fileformats = "unix,dos" -- 文件换行符格式（Unix 和 DOS）
 --其他配置
 vim.opt.linebreak = true -- 在单词边界换行
 vim.opt.wrap = true -- 自动换行
-vim.opt.mouse = "" --禁用鼠标支持
+-- vim.opt.mouse = "" --禁用鼠标支持
 vim.opt.compatible = false -- 禁用 Vi 兼容模式
 vim.opt.backspace = "indent,eol,start" -- 允许退格键删除缩进、换行符和插入模式前的字符
 vim.opt.endofline = false -- 不自动添加换行符
