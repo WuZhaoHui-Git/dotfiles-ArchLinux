@@ -43,7 +43,7 @@ mkdir -p "$HOME/.config/btop/themes"
 ln -snf "$HOME/.config/themes/current/btop.theme" "$HOME/.config/btop/themes/current.theme"
 
 mkdir -p "$HOME/.config/eza"
-ln -snf "$HOME/.config/themes/current/eza.yaml" "$HOME/.config/eza/theme.yml"
+ln -snf "$HOME/.config/themes/current/eza/theme.yaml" "$HOME/.config/eza/theme.yml"
 
 mkdir -p "$HOME/.config/fuzzel/themes"
 ln -snf "$HOME/.config/themes/current/fuzzel/current" "$HOME/.config/fuzzel/themes"
