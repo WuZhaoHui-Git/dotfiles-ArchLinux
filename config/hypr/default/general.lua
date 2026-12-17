@@ -1,5 +1,3 @@
-local colors = require("hyprland.theme")
-
 ------------------
 ---- MONITORS ----
 ------------------
@@ -34,16 +32,8 @@ hl.config({
 		gaps_out = 2,
 		-- 工作空间间隙
 		gaps_workspaces = 50,
-
 		-- 边框大小
 		border_size = 2,
-		col = {
-
-			-- 活动窗口边框颜色
-			active_border = colors.borderColor,
-			-- 非活动窗口边框颜色
-			inactive_border = colors.surface1,
-		},
 		-- 通过单击和拖动边框和间隙来调整窗口大小
 		resize_on_border = true,
 		-- 焦点移动到未找到窗口的方向时，不会回退到下一个可用窗口

@@ -18,40 +18,48 @@ for file in "$SCRIPT_DIR"/config/.[!.]*; do
 done
 
 # 加载配置文件
-mkdir -p "$HOME"/.config
+mkdir -p "$HOME/.config"
 for file in "$SCRIPT_DIR"/config/*; do
 	if [[ -d $file ]]; then
-		ln -snf "$file" "$HOME"/.config
+		ln -snf "$file" "$HOME/.config"
 	elif [[ -f $file && $file == *flags.conf ]]; then
-		ln -nf "$file" "$HOME"/.config
+		ln -nf "$file" "$HOME/.config"
 	fi
 done
 
 # 加载主题配置文件
-mkdir -p "$HOME"/.config/themes
+mkdir -p "$HOME/.config/themes"
 for file in "$SCRIPT_DIR"/themes/*; do
 	if [[ -d $file ]]; then
-		ln -snf "$file" "$HOME"/.config/themes
+		ln -snf "$file" "$HOME/.config/themes"
 	fi
 done
 
 # 加载默认主题
-ln -snf "$HOME"/.config/themes/catppuccin-mocha "$HOME"/.config/themes/current
+ln -snf "$HOME/.config/themes/catppuccin-mocha" "$HOME/.config/themes/current"
 
 # 特殊应用主题处理
-ln -snf "$HOME/.config/themes/current/hypr-theme.lua" "$HOME/.config/hypr/hyprland/theme.lua"
+mkdir -p "$HOME/.config/btop/themes"
+ln -snf "$HOME/.config/themes/current/btop.theme" "$HOME/.config/btop/themes/current.theme"
 
-mkdir -p "$HOME"/.config/btop/themes
-ln -snf "$HOME"/.config/themes/current/btop.theme "$HOME"/.config/btop/themes/current.theme
+mkdir -p "$HOME/.config/eza"
+ln -snf "$HOME/.config/themes/current/eza.yaml" "$HOME/.config/eza/theme.yml"
 
-mkdir -p ~/.config/eza
-ln -snf ~/.config/themes/current/eza.yaml ~/.config/eza/theme.yml
+mkdir -p "$HOME/.config/fuzzel/themes"
+ln -snf "$HOME/.config/themes/current/fuzzel/current" "$HOME/.config/fuzzel/themes"
 
-ln -snf "$HOME"/.config/themes/current/nvim.lua "$HOME"/.config/nvim/lua/plugins/theme.lua
+mkdir -p "$HOME/.config/hypr/optional"
+ln -snf "$HOME/.config/themes/current/hypr/theme.lua" "$HOME/.config/hypr/optional"
 
-mkdir -p "$HOME"/.config/rofi/themes
-ln -snf "$HOME"/.config/themes/current/rofi.rasi "$HOME"/.config/rofi/themes/current.rasi
+mkdir -p "$HOME/.config/nvim/lua/plugins"
+ln -snf "$HOME/.config/themes/current/nvim/theme.lua" "$HOME/.config/nvim/lua/plugins"
 
-mkdir -p "$HOME/.config/yazi/flavors/current.yazi"
-ln -snf "$HOME"/.config/themes/current/yazi.toml "$HOME"/.config/yazi/flavors/current.yazi/flavor.toml
-ln -snf "$HOME"/.config/themes/current/yazi.tmTheme "$HOME"/.config/yazi/flavors/current.yazi/theme.xml
+mkdir -p "$HOME/.config/rofi/themes"
+ln -snf "$HOME/.config/themes/current/rofi/current.rasi" "$HOME/.config/rofi/themes"
+
+mkdir -p "$HOME/.config/waybar/styles"
+ln -snf "$HOME/.config/themes/current/waybar/theme.css" "$HOME/.config/waybar/styles"
+
+mkdir -p "$HOME/.config/yazi/flavors"
+ln -snf "$HOME/.config/themes/current/yazi/current.yazi" "$HOME/.config/yazi/flavors"
+ln -snf "$HOME/.config/themes/current/yazi/theme.toml" "$HOME/.config/yazi/theme.toml"

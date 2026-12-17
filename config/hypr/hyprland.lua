@@ -16,3 +16,4 @@ require("default.keybinds")
 
 require("optional.monitors")
 require("optional.workspaces")
+require("optional.theme").apply_theme()

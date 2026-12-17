@@ -7,7 +7,7 @@
   min-height: 0;
 }
 
-@import "../themes/current/waybar.css";
+@import "styles/theme.css";
 @import "styles/fonts.css";
 @import "styles/states.css";
 @import "styles/modules-left.css";

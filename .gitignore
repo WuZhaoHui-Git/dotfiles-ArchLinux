@@ -1,35 +1,45 @@
 # btop ignore files
-**/btop/themes
+config/btop/themes
 
 # fish ignore files
-**/fish/functions
-**/fish/completions
-**/fish/conf.d/nvm.fish
-**/fish/conf.d/sponge.fish
-**/fish/fish_variables
-**/fish/conf.d/fish_frozen_key_bindings.fish
-**/fish/conf.d/fish_frozen_theme.fish
+config/fish/functions
+config/fish/completions
+config/fish/conf.d/nvm.fish
+config/fish/conf.d/sponge.fish
+config/fish/fish_variables
+config/fish/conf.d/fish_frozen_key_bindings.fish
+config/fish/conf.d/fish_frozen_theme.fish
+
+# fuzzel ignore files
+config/fuzzel/themes
+
+# kitty ignore files
+config/kitty/themes
 
 # hyprland ignore files
-**/hypr/**/theme.lua
-
-# umbriel ignore files
-**/umbriel/optional
+config/hypr/optional/theme.lua
+config/hypr/noctalia.lua
 
 # nvim ignore files
-**/nvim/lua/plugins/theme.lua
-**/nvim/lazy-lock.json
+config/nvim/lua/plugins/theme.lua
+config/nvim/lazy-lock.json
 
 # rofi ignore files
-**/rofi/themes
+config/rofi/themes
 
-# themes ignore files
-themes/*/background
+# umbriel ignore files
+config/umbriel/optional
+config/umbriel/noctalia.toml
+
+# waybar ignore files
+config/waybar/styles/theme.css
 
 # yazi ignore files
-**/yazi/flavors
-**/yazi/plugins
+config/yazi/flavors
+config/yazi/plugins
+config/yazi/theme.toml
 
-# ignore noctalia theme files
-**/noctalia.toml
-**/noctalia.conf
+# themes ignore files
+themes/catpuccin-latte/background
+themes/catpuccin-mocha/background
+themes/catpuccin-macchiato/background
