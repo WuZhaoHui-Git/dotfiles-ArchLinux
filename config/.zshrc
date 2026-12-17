@@ -16,17 +16,9 @@
 # Load modular configuration
 # -----------------------------------------------------
 
-for f in ~/.config/zshrc/*; do
-    if [ ! -d $f ]; then
-        c=`echo $f | sed -e "s=.config/zshrc=.config/zshrc/custom="`
-        [[ -f $c ]] && source $c || source $f
-    fi
-done
-
-# -----------------------------------------------------
-# Load single customization file (if exists)
-# -----------------------------------------------------
-
-if [[  -f ~/.config_custom/zshrc  ]]; then
-    source ~/.config_custom/zshrc
+if test -d ~/.config/zshrc/; then
+	for file in ~/.config/zshrc/*; do
+		test -r "$file" && test -f "$file" && . "$file"
+	done
+	unset profile
 fi

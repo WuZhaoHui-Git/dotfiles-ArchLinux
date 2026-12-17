@@ -17,18 +17,9 @@
 # Load modular configuration
 # -----------------------------------------------------
 
-# If not running interactively, don't do anything
-for f in ~/.config/bashrc/*; do
-    if [ ! -d $f ]; then
-        c=`echo $f | sed -e "s=.config/bashrc=.config/bashrc/custom="`
-        [[ -f $c ]] && source $c || source $f
-    fi
-done
-
-# -----------------------------------------------------
-# Load single customization file (if exists)
-# -----------------------------------------------------
-
-if [ -f ~/.config_custom/bashrc ]; then
-    source ~/.config_custom/bashrc
+if test -d ~/.config/bashrc/; then
+	for file in ~/.config/bashrc/*; do
+		test -r "$file" && test -f "$file" && . "$file"
+	done
+	unset profile
 fi

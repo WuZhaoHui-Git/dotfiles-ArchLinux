@@ -1,57 +1,61 @@
-#!/usr/bin/env bash
+#!/usr/bin/env zsh
 # -----------------------------------------------------
 # CUSTOMIZATION
 # -----------------------------------------------------
-POSH=agnoster
+
+# -----------------------------------------------------
+# zsh history
+# -----------------------------------------------------
+HISTFILE="$HOME/.cache/zsh/history"
+HISTSIZE=10000
+SAVEHIST=10000
+# 记录时间戳和命令耗时
+setopt EXTENDED_HISTORY
+# 忽略连续重复命令
+setopt HIST_IGNORE_DUPS
+# 全局去重，新记录替换旧记录
+setopt HIST_IGNORE_ALL_DUPS
+# 以空格开头的命令不写入历史
+setopt HIST_IGNORE_SPACE
+# 压缩命令中多余空格
+setopt HIST_REDUCE_BLANKS
+# 搜索结果先回显，确认后再执行
+setopt HIST_VERIFY
+# 每条命令执行后立即追加到文件
+setopt INC_APPEND_HISTORY
+# 多个终端会话实时共享历史
+setopt SHARE_HISTORY
 
 # -----------------------------------------------------
 # zinit plugin maneger
 # -----------------------------------------------------
+GITHUB_PROXY="https://gh-proxy.org"
+git config --global url."$GITHUB_PROXY/https://github.com/".insteadOf "https://github.com/"
+
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
-[ ! -d $ZINIT_HOME ] && mkdir -p "$(dirname $ZINIT_HOME)"
-[ ! -d $ZINIT_HOME/.git ] && git clone https://gh-proxy.com/https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
+[ ! -d "$ZINIT_HOME" ] && mkdir -p "$(dirname "$ZINIT_HOME")"
+[ ! -d "$ZINIT_HOME/.git" ] && git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
 source "${ZINIT_HOME}/zinit.zsh"
 
-zinit snippet https://gh-proxy.com/https://github.com/robbyrussell/oh-my-zsh/raw/master/plugins/git/git.plugin.zsh
-zinit snippet https://gh-proxy.com/https://github.com/robbyrussell/oh-my-zsh/raw/master/plugins/sudo/sudo.plugin.zsh
-zinit snippet https://gh-proxy.com/https://github.com/robbyrussell/oh-my-zsh/raw/master/plugins/web-search/web-search.plugin.zsh
-zinit snippet https://gh-proxy.com/https://github.com/robbyrussell/oh-my-zsh/raw/master/plugins/archlinux/archlinux.plugin.zsh
-zinit snippet https://gh-proxy.com/https://github.com/robbyrussell/oh-my-zsh/raw/master/plugins/copybuffer/copybuffer.plugin.zsh
-zinit snippet https://gh-proxy.com/https://github.com/robbyrussell/oh-my-zsh/raw/master/plugins/copyfile/copyfile.plugin.zsh
-zinit snippet https://gh-proxy.com/https://github.com/robbyrussell/oh-my-zsh/raw/master/plugins/copypath/copypath.plugin.zsh
-zinit snippet https://gh-proxy.com/https://github.com/robbyrussell/oh-my-zsh/raw/master/plugins/dirhistory/dirhistory.plugin.zsh
+zinit snippet $GITHUB_PROXY/https://github.com/robbyrussell/oh-my-zsh/raw/master/plugins/git/git.plugin.zsh
+zinit snippet $GITHUB_PROXY/https://github.com/robbyrussell/oh-my-zsh/raw/master/plugins/sudo/sudo.plugin.zsh
 
-zinit light zsh-users/zsh-autosuggestions
+zinit light zsh-users/zsh-completions
 zinit light zsh-users/zsh-autosuggestions
 zinit light zdharma-continuum/fast-syntax-highlighting
 
-# -----------------------------------------------------
-# Set-up FZF key bindings (CTRL R for fuzzy history finder)
-# -----------------------------------------------------
-source <(fzf --zsh)
+git config --global --unset url."https://gh-proxy.org/https://github.com/".insteadOf
 
-# zsh history
-HISTFILE=~/.zsh_history
-HISTSIZE=10000
-SAVEHIST=10000
-setopt appendhistory
-
-# -----------------------------------------------------
-# Prompt
-# -----------------------------------------------------
-# eval "$(oh-my-posh init zsh --config $HOME/.config/ohmyposh/zen.toml)"
-# eval "$(oh-my-posh init zsh --config $HOME/.config/ohmyposh/EDM115-newline.omp.json)"
-
-# Shipped Theme
-# eval "$(oh-my-posh init zsh --config /usr/share/oh-my-posh/themes/iterm2.omp.json)"
 if [[ -n $DISPLAY ]]; then
-	ln -snf ~/.config/starship/catppuccin-powerline.toml ~/.config/starship.toml
+	export STARSHIP_CONFIG=~/.config/starship.toml
 else
-	ln -snf ~/.config/starship/bracketed-segments.toml ~/.config/starship.toml
+	export STARSHIP_CONFIG=~/.config/starship/no-nerd-font.toml
 fi
-
+if command -v fzf &>/dev/null; then
+	source <(fzf --zsh)
+fi
 if command -v zoxide &>/dev/null; then
-	eval "$(zoxide init bash)"
+	eval "$(zoxide init zsh)"
 fi
 if command -v starship &>/dev/null; then
 	eval "$(starship init zsh)"

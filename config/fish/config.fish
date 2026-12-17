@@ -11,19 +11,15 @@ if status is-interactive # Commands to run in interactive sessions can go here
     set fish_greeting
 
     if test -n $DISPLAY
-        ln -snf ~/.config/starship/catppuccin-powerline.toml ~/.config/starship.toml
+        set -xU STARSHIP_CONFIG ~/.config/starship.toml
     else
-        ln -snf ~/.config/starship/bracketed-segments.toml ~/.config/starship.toml
+        set -xU STARSHIP_CONFIG ~/.config/starship/no-nerd-font.toml
     end
 
-    # Directory history
-    # Use zoxide
     if command -v zoxide &>/dev/null
         zoxide init fish | source
     end
 
-    # Shipped theme
-    # Use starship
     if command -v starship &>/dev/null
         starship init fish | source
     end
