@@ -1,83 +1,242 @@
 # see default settings https://github.com/sxyazi/yazi/blob/main/yazi-config/preset/keymap-default.toml
 #:schema https://yazi-rs.github.io/schemas/keymap.json
 
-[mgr]
-prepend_keymap = [
-  # 跳转到Sheel (see https://yazi-rs.github.io/docs/tips/#dropping-to-shell)
-  { on = "!", run = 'shell "$SHELL" --block', desc = "Open fish shell here", for = "linux" },
-  { on = "!", run = 'shell "powershell.exe" --block', desc = "Open powershell here", for = "windows" },
+# 跳转到Sheel (see https://yazi-rs.github.io/docs/tips/#dropping-to-shell)
+[[mgr.prepend_keymap]]
+on = "!"
+run = "shell fish --block"
+desc = "Drop to shell"
+for = "linux"
 
-  # 上下移动光标
-  { on = "<A-k>", run = "arrow -5", desc = "Move cursor up five lines" },
-  { on = "<A-j>", run = "arrow 5", desc = "Move cursor down five lines" },
+[[mgr.prepend_keymap]]
+on = "!"
+run = "shell 'powershell.exe' --block"
+desc = "Drop to shell"
+for = "windows"
 
-  # 导航
-  { on = "l", run = "plugin smart-enter", desc = "Enter the child or open the file" },
+##### 向上移动5行
+[[mgr.prepend_keymap]]
+on = "<A-k>"
+run = "arrow -5"
+desc = "Move cursor up five lines"
 
-  # 复制选择的文件到系统剪贴板
-  { on = [ "c", "y", ], run = 'shell -- for path in "$@"; do echo "file://$path"; done | wl-copy -t text/uri-list', desc = "Copy to clipboard", for = "linux" },
+##### 向下移动5行
+[[mgr.prepend_keymap]]
+on = "<A-j>"
+run = "arrow 5"
+desc = "Move cursor down five lines"
 
-  # 文件过滤
-  { on = "f", run = "plugin jump-to-char", desc = "Jump to File by char" },
-  { on = "F", run = "plugin smart-filter", desc = "Smart filter files" },
+##### 位置移动
+[[mgr.prepend_keymap]]
+on = "l"
+run = "plugin smart-enter"
+desc = "Enter the child or open the file"
 
-  # 路径跳转
-  # 返回当前 Git 参考根节点 (see https://yazi-rs.github.io/docs/tips#cd-to-git-root)
-  { on = [ "g", "r", ], run = 'shell -- ya emit cd "$(git rev-parse --show-toplevel)"', desc = "Root of Git Repo" },
+##### 复制选择文件到系统剪贴板
+[[mgr.prepend_keymap]]
+on = ["c", "y"]
+run = "sheel -- for path in '$@'; do echo 'file:/$path'; done | wl-copy -t text/uri-list"
+desc = "Copy to clipboard"
+for = "linux"
 
-  { on = [ "g", "c", ], run = "cd ~/.config", desc = "Go config", for = "linux" },
-  { on = [ "g", "C", ], run = "cd ~/.cache", desc = "Go cache", for = "linux" },
-  { on = [ "g", "s", ], run = "cd ~/.local/share", desc = "Go data", for = "linux" },
-  { on = [ "g", "S", ], run = "cd ~/.local/state", desc = "Go state", for = "linux" },
-  { on = [ "g", "d", ], run = "cd ~/Downloads", desc = "Go downloads", for = "linux" },
-  { on = [ "g", "D", ], run = "cd ~/Documents", desc = "Go documents", for = "linux" },
-  { on = [ "g", "m", ], run = "cd ~/Music", desc = "Go music", for = "linux" },
-  { on = [ "g", "p", ], run = "cd ~/Pictures", desc = "Go picture", for = "linux" },
-  { on = [ "g", "v", ], run = "cd ~/Videos", desc = "Go video", for = "linux" },
+##### 文件过滤
+[[mgr.prepend_keymap]]
+on = "f"
+run = "plugin jump-to-char"
+desc = "Jump to File by char"
 
-  { on = [ "g", "c", ], run = "cd ~/AppData/Roaming", desc = "Go AppData/Roaming", for = "windows" },
-  { on = [ "g", "l", ], run = "cd ~/AppData/Local", desc = "Go AppData/Local", for = "windows" },
-  { on = [ "g", "s", "s", ], run = "cd ~/scoop", desc = "Go scoop", for = "windows" },
-  { on = [ "g", "s", "a", ], run = "cd ~/scoop/apps", desc = "Go scoop apps", for = "windows" },
-  { on = [ "g", "s", "s", ], run = "cd ~/scoop/persist", desc = "Go scoop persist", for = "windows" },
-  { on = [ "g", "d", ], run = "cd ~/Downloads", desc = "Go downloads", for = "windows" },
-  { on = [ "g", "D", ], run = "cd ~/Documents", desc = "Go documents", for = "windows" },
-  { on = [ "g", "m", ], run = "cd ~/Music", desc = "Go music", for = "windows" },
-  { on = [ "g", "p", ], run = "cd ~/Pictures", desc = "Go picture", for = "windows" },
-  { on = [ "g", "v", ], run = "cd ~/Videos", desc = "Go video", for = "windows" },
+[[mgr.prepend_keymap]]
+on = "F"
+run = "plugin smart-filter"
+desc = "Smart filter files"
 
-  # 标签页切换
-  { on = "H", run = "tab_switch -1 --relative", desc = "Switch to the previous tab" },
-  { on = "L", run = "tab_switch 1 --relative", desc = "Switch to the next tab" },
+##### 路径跳转
+# 返回 git 项目根路径
+[[mgr.prepend_keymap]]
+on = ["g", "r"]
+run = "shell -- ya emit cd '$(git rev-parse --show-toplevel)'"
+desc = "Go to Git repository root"
 
-  # 标签页交换位置
-  { on = "<", run = "tab_swap -1", desc = "Swap current tab with previous tab" },
-  { on = ">", run = "tab_swap 1", desc = "Swap current tab with next tab" },
+[[mgr.prepend_keymap]]
+on = ["g", "c"]
+run = "cd '$HOME/.config'"
+desc = "Go to XDG config diretory"
+for = "linux"
 
-  # 插件快捷键
-  # 自动保存加载的标签页
-  { on = "q", run = "plugin autosession -- save-and-quit", desc = "Save seesion and quit" },
-]
+[[mgr.prepend_keymap]]
+on = ["g", "C"]
+run = "cd '$HOME/.cache'"
+desc = "Go to XDG cache diretory"
+for = "linux"
 
-append_keymap = [
-  # 插件快捷键
-  # 磁盘挂载、卸载、弹出 (see https://github.com/yazi-rs/plugins/tree/main/mount.yazi)
-  { on = "M", run = "plugin mount", desc = "mount" },
+[[mgr.prepend_keymap]]
+on = ["g", "s"]
+run = "cd '$HOME/.local/share'"
+desc = "Go to XDG data diretory"
+for = "linux"
 
-  # 文件压缩 (see https://github.com/KKV9/compress.yazi)
-  { on = [ "C", "a", "a", ], run = "plugin compress", desc = "Archive selected files" },
-  { on = [ "C", "a", "p", ], run = "plugin compress -p", desc = "Archive selected files (password)" },
-]
+[[mgr.prepend_keymap]]
+on = ["g", "S"]
+run = "cd '$HOME/.local/state'"
+desc = "Go to XDG state diretory"
+for = "linux"
 
-[input]
-# 关闭输入框只需按一次`Esc`键 (see https://yazi-rs.github.io/docs/tips/#close-input-by-esc)
-prepend_keymap = [{ on = "<Esc>", run = "close", desc = "cancal input" }]
+[[mgr.prepend_keymap]]
+on = ["g", "d"]
+run = "cd '$HOME/Downloads/'"
+desc = "Go to XDG download diretory"
+for = "linux"
 
-[help]
-append_keymap = [
-  # 上下移动光标
-  { on = "<C-u>", run = "arrow -50%", desc = "Move cursor up half page" },
-  { on = "<C-d>", run = "arrow 50%", desc = "Move cursor donw half page" },
-  { on = "K", run = "arrow -5", desc = "Move cursor up five lines" },
-  { on = "J", run = "arrow 5", desc = "Move cursor down five lines" },
-]
+[[mgr.prepend_keymap]]
+on = ["g", "D"]
+run = "cd '$HOME/Documents/'"
+desc = "Go to XDG document diretory"
+for = "linux"
+
+[[mgr.prepend_keymap]]
+on = ["g", "m"]
+run = "cd '$HOME/Music'"
+desc = "Go to XDG music diretory"
+for = "linux"
+
+[[mgr.prepend_keymap]]
+on = ["g", "p"]
+run = "cd '$HOME/Pictures'"
+desc = "Go to XDG picture diretory"
+for = "linux"
+
+[[mgr.prepend_keymap]]
+on = ["g", "v"]
+run = "cd '$HOME/Videos'"
+desc = "Go to XDG video diretory"
+for = "linux"
+
+[[mgr.prepend_keymap]]
+on = ["g", "G"]
+run = "cd '$HOME/Games'"
+desc = "Go to XDG cache diretory"
+for = "linux"
+
+[[mgr.prepend_keymap]]
+on = ["g", "c"]
+run = "cd '%APPDATA%'"
+desc = "Go to config diretory"
+for = "windows"
+
+[[mgr.prepend_keymap]]
+on = ["g", "C"]
+run = "cd '%LOCALAPPDATA%'"
+desc = "Go to data diretory"
+for = "windows"
+
+[[mgr.prepend_keymap]]
+on = ["g", "s"]
+run = "cd '%USERPROFILE%/scoop/apps'"
+desc = "Go to apps diretory"
+for = "windows"
+
+[[mgr.prepend_keymap]]
+on = ["g", "S"]
+run = "cd '%USERPROFILE%/scoop/persist'"
+desc = "Go to apps persist diretory"
+for = "windows"
+
+[[mgr.prepend_keymap]]
+on = ["g", "d"]
+run = "cd '%USERPROFILE%/Downloads'"
+desc = "Go to download diretory"
+for = "windows"
+
+[[mgr.prepend_keymap]]
+on = ["g", "D"]
+run = "cd '%USERPROFILE%/Documents'"
+desc = "Go to document diretory"
+for = "windows"
+
+[[mgr.prepend_keymap]]
+on = ["g", "m"]
+run = "cd '%USERPROFILE%/Music'"
+desc = "Go to music diretory"
+for = "windows"
+
+[[mgr.prepend_keymap]]
+on = ["g", "p"]
+run = "cd '%USERPROFILE%/Pictures'"
+desc = "Go to picture diretory"
+for = "windows"
+
+[[mgr.prepend_keymap]]
+on = ["g", "v"]
+run = "cd '%USERPROFILE%/Videos'"
+desc = "Go to video diretory"
+for = "windows"
+
+##### 标签页切换
+[[mgr.prepend_keymap]]
+on = "<A-h>"
+run = "tab_switch -1 --relative"
+desc = "Switch to the previous tab"
+
+[[mgr.prepend_keymap]]
+on = "<A-l>"
+run = "tab_switch 1 --relative"
+desc = "Switch to the next tab"
+
+[[mgr.prepend_keymap]]
+on = "<A-S-h>"
+run = "tab_swap -1"
+desc = "Swap current tab with previous tab"
+
+[[mgr.prepend_keymap]]
+on = "<A-S-l>"
+run = "tab_swap 1"
+desc = "Swap current tab with next tab"
+
+[[mgr.prepend_keymap]]
+on = "q"
+run = "plugin autosession -- save-and-quit"
+desc = "Save seesion and quit"
+
+##### 磁盘挂载、卸载、弹出 (see https://github.com/yazi-rs/plugins/tree/main/mount.yazi)
+[[mgr.append_keymap]]
+on = "<S-m>"
+run = "plugin mount"
+desc = "mount disk"
+
+##### 文件压缩 (see https://github.com/KKV9/compress.yazi)
+[[mgr.append_keymap]]
+on = ["<S-c", "a", "a"]
+run = "plugin compress"
+desc = "Archive selected files"
+
+[[mgr.append_keymap]]
+on = ["S-c", "a", "p"]
+run = "plugin compress -p"
+desc = "Archive selected files (With password)"
+
+##### 关闭输入框只需触发一次`Esc`键 (see https://yazi-rs.github.io/docs/tips/#close-input-by-esc)
+[[input.prepend_keymap]]
+on = "<Esc>"
+run = "close"
+desc = "cancel input"
+
+##### 上下移动光标
+[[help.append_keymap]]
+on = "<C-u>"
+run = "arrow -50%"
+desc = "Move focused cursor up half page lines"
+
+[[help.append_keymap]]
+on = "<C-d>"
+run = "arrow 50%"
+desc = "Move focused cursor down half page lines"
+
+[[help.append_keymap]]
+on = "<S-k>"
+run = "arrow -5"
+desc = "Move focused cursor up 5 lines"
+
+[[help.append_keymap]]
+on = "<S-j>"
+run = "arrow 5"
+desc = "Move focused cursor down 5 lines"
