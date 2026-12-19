@@ -51,6 +51,9 @@ ln -snf "$HOME/.config/themes/current/fuzzel/current" "$HOME/.config/fuzzel/them
 mkdir -p "$HOME/.config/hypr/optional"
 ln -snf "$HOME/.config/themes/current/hypr/theme.lua" "$HOME/.config/hypr/optional"
 
+mkdir -p "$HOME/.confg/kitty/themes"
+ln -snf "$HOME/.config/themes/current/kitty/current.conf" "$HOME/.config/kitty/themes"
+
 mkdir -p "$HOME/.config/nvim/lua/plugins"
 ln -snf "$HOME/.config/themes/current/nvim/theme.lua" "$HOME/.config/nvim/lua/plugins"
 
