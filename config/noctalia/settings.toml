@@ -10,7 +10,10 @@ umbriel_overview_type_to_launch_enabled = true
 
 [shell.screenshot]
 directory = "~/Pictures/Screenshots"
-annotate = true
+save_to_file = false
+copy_to_clipboard = false
+pipe_to_command = true
+pipe_command = "satty -f - "
 
 [shell.greeter_sync]
 auto_sync = true
@@ -20,7 +23,7 @@ privilege_command = "kitty -e sudo pkexec"
 mode = "dark"
 source = "community"
 builtin = "Catppuccin"
-community_palette = "Catppuccin Mocha Blue"
+community_palette = "Catppuccin Macchiato Blue"
 
 [theme.templates]
 builtin_ids = ["btop", "kitty", "luciole", "umbriel"]
