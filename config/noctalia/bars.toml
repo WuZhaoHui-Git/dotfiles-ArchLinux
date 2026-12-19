@@ -5,7 +5,14 @@ order = ["default"]
 position = "top"
 thickness = 30
 margin_ends = 5
-start = ["control-center", "cpu", "ram", "network-upload", "network-download"]
+start = [
+  "control-center",
+  "cpu",
+  "ram",
+  "swap",
+  "network-upload",
+  "network-download",
+]
 center = ["workspaces"]
 end = [
   "tray",

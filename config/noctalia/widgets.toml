@@ -1,14 +1,17 @@
 [widget.cpu]
 type = "sysmon"
 stat = "cpu_usage"
+glyph = "activity"
 
 [widget.ram]
 type = "sysmon"
 stat = "ram_pct"
+glyph = "cpu-2"
 
 [widget.swap]
 type = "sysmon"
 stat = "swap_pct"
+glyph = "arrows-exchange"
 
 [widget.network-download]
 type = "sysmon"
